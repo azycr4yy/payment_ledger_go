@@ -1,0 +1,22 @@
+# Build output
+/bin/
+*.exe
+*.test
+
+# Test coverage
+*.out
+coverage.html
+
+# Local secrets and config
+.env
+.env.*
+!.env.example
+
+# Learning notes (local only)
+.vibe-wise/
+
+# Editors and OS
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

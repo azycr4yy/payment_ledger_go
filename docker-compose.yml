@@ -1,0 +1,26 @@
+# Local development database only. These credentials are for your machine,
+# never for a deployed environment.
+services:
+  postgres:
+    image: postgres:18
+    container_name: ledger-postgres
+    environment:
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ledger
+      POSTGRES_DB: ledger
+    ports:
+      # host:container — 5433 on your machine, because a local Postgres
+      # install is already using 5432.
+      - "5433:5432"
+    volumes:
+      # Keeps the data when the container is recreated.
+      # (Postgres 18+ images store data under /var/lib/postgresql.)
+      - ledger-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledger -d ledger"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ledger-pgdata:
