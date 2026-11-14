@@ -9,9 +9,9 @@ services:
       POSTGRES_PASSWORD: ledger
       POSTGRES_DB: ledger
     ports:
-      # host:container — 5433 on your machine, because a local Postgres
-      # install is already using 5432.
-      - "5433:5432"
+      # host:container — 5434 on your machine, because two local Windows
+      # Postgres services already use 5432 (v14) and 5433 (v18).
+      - "5434:5432"
     volumes:
       # Keeps the data when the container is recreated.
       # (Postgres 18+ images store data under /var/lib/postgresql.)
