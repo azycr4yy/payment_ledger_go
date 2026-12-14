@@ -85,32 +85,61 @@ func (s *Server) getAccount(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) deposit(w http.ResponseWriter, r *http.Request) {
+	key, ok := idempotencyKey(w, r)
+	if !ok {
+		return
+	}
 	var req depositRequest
 	if !decodeJSON(w, r, &req) {
 		return
 	}
-	journalID, err := s.store.Deposit(r.Context(), req.AccNo, req.Amount)
+	journalID, replayed, err := s.store.Deposit(r.Context(), key, req.AccNo, req.Amount)
 	if err != nil {
 		writeStoreError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusCreated, map[string]int64{"journal_id": journalID})
+	writeEntryCreated(w, journalID, replayed)
 }
 
 func (s *Server) transfer(w http.ResponseWriter, r *http.Request) {
+	key, ok := idempotencyKey(w, r)
+	if !ok {
+		return
+	}
 	var req transferRequest
 	if !decodeJSON(w, r, &req) {
 		return
 	}
-	journalID, err := s.store.Transfer(r.Context(), req.From, req.To, req.Amount)
+	journalID, replayed, err := s.store.Transfer(r.Context(), key, req.From, req.To, req.Amount)
 	if err != nil {
 		writeStoreError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusCreated, map[string]int64{"journal_id": journalID})
+	writeEntryCreated(w, journalID, replayed)
 }
 
 // ---- helpers ----
+
+// idempotencyKey reads the required Idempotency-Key header. The client
+// picks a unique value per intended payment and resends the same value
+// on every retry of that payment.
+func idempotencyKey(w http.ResponseWriter, r *http.Request) (string, bool) {
+	key := strings.TrimSpace(r.Header.Get("Idempotency-Key"))
+	if key == "" || len(key) > 255 {
+		writeError(w, http.StatusBadRequest, "Idempotency-Key header is required (max 255 characters)")
+		return "", false
+	}
+	return key, true
+}
+
+// writeEntryCreated sends the 201 for a deposit or transfer. A replay gets
+// the exact same body as the original, plus a header saying so.
+func writeEntryCreated(w http.ResponseWriter, journalID int64, replayed bool) {
+	if replayed {
+		w.Header().Set("Idempotent-Replayed", "true")
+	}
+	writeJSON(w, http.StatusCreated, map[string]int64{"journal_id": journalID})
+}
 
 // decodeJSON reads the request body into dst. On failure it writes a 400
 // and returns false, so handlers can just `return`.
@@ -153,7 +182,8 @@ func writeStoreError(w http.ResponseWriter, err error) {
 		writeError(w, http.StatusConflict, err.Error())
 	case errors.Is(err, store.ErrInsufficientFunds),
 		errors.Is(err, store.ErrCurrencyMismatch),
-		errors.Is(err, store.ErrSystemAccount):
+		errors.Is(err, store.ErrSystemAccount),
+		errors.Is(err, store.ErrKeyReused):
 		writeError(w, http.StatusUnprocessableEntity, err.Error())
 	default:
 		log.Printf("internal error: %v", err)

@@ -16,105 +16,124 @@ var (
 	ErrCurrencyMismatch  = errors.New("accounts have different currencies")
 	ErrInsufficientFunds = errors.New("insufficient funds")
 	ErrSystemAccount     = errors.New("system accounts cannot be used here")
+	ErrKeyReused         = errors.New("idempotency key was already used for a different request")
 )
 
-func (s *Store) Transfer(ctx context.Context, from, to, amount int64) (int64, error) {
+func (s *Store) Transfer(ctx context.Context, idemKey string, from, to, amount int64) (int64, bool, error) {
 
 	var systemCount int
 	err := s.pool.QueryRow(ctx,
 		"SELECT count(*) FROM accounts WHERE acc_no IN ($1, $2) AND acc_type = 'system'",
 		from, to).Scan(&systemCount)
 	if err != nil {
-		return 0, err
+		return 0, false, err
 	}
 	if systemCount > 0 {
-		return 0, ErrSystemAccount
+		return 0, false, ErrSystemAccount
 	}
-	return s.postEntry(ctx, "transfer", from, to, amount)
+	return s.postEntry(ctx, idemKey, "transfer", from, to, amount)
 }
 
-func (s *Store) Deposit(ctx context.Context, accNo, amount int64) (int64, error) {
+func (s *Store) Deposit(ctx context.Context, idemKey string, accNo, amount int64) (int64, bool, error) {
 	var accType, currency string
 	err := s.pool.QueryRow(ctx,
 		"SELECT acc_type, currency FROM accounts WHERE acc_no = $1", accNo).Scan(&accType, &currency)
 	if errors.Is(err, pgx.ErrNoRows) {
-		return 0, ErrAccountNotFound
+		return 0, false, ErrAccountNotFound
 	} else if err != nil {
-		return 0, err
+		return 0, false, err
 	}
 	if accType != "user" {
-		return 0, ErrSystemAccount
+		return 0, false, ErrSystemAccount
 	}
 
 	var systemAcc int64
 	err = s.pool.QueryRow(ctx,
 		"SELECT acc_no FROM accounts WHERE acc_type = 'system' AND currency = $1", currency).Scan(&systemAcc)
 	if errors.Is(err, pgx.ErrNoRows) {
-		return 0, fmt.Errorf("no system account for currency %s", currency)
+		return 0, false, fmt.Errorf("no system account for currency %s", currency)
 	} else if err != nil {
-		return 0, err
+		return 0, false, err
 	}
-	return s.postEntry(ctx, "deposit", systemAcc, accNo, amount)
+	return s.postEntry(ctx, idemKey, "deposit", systemAcc, accNo, amount)
 }
 
-func (s *Store) postEntry(ctx context.Context, entryType string, from, to, amount int64) (int64, error) {
+// postEntry records one journal entry moving amount from one account to
+// another, in a single DB transaction. It returns the journal id and
+// whether this was a replay of an earlier request with the same key.
+func (s *Store) postEntry(ctx context.Context, idemKey, entryType string, from, to, amount int64) (int64, bool, error) {
 	if amount <= 0 {
-		return 0, ErrInvalidAmount
+		return 0, false, ErrInvalidAmount
 	}
 	if from == to {
-		return 0, ErrSameAccount
+		return 0, false, ErrSameAccount
 	}
 
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
-		return 0, err
+		return 0, false, err
 	}
 	defer tx.Rollback(ctx)
+
+	var journalID int64
+
+	_, err = tx.Exec(ctx,
+		"INSERT INTO idempotency_keys(key,entry_type,from_acc,to_acc,amount) VALUES($1,$2,$3,$4,$5)",
+		idemKey, entryType, from, to, amount)
+	if isUniqueViolation(err) {
+		journalID, err := s.replay(ctx, idemKey, entryType, from, to, amount)
+		return journalID, true, err
+	} else if err != nil {
+		return 0, false, err
+	}
 
 	var fromCur, toCur string
 	err = tx.QueryRow(ctx, "SELECT currency FROM accounts WHERE acc_no = $1", from).Scan(&fromCur)
 	if errors.Is(err, pgx.ErrNoRows) {
-		return 0, ErrAccountNotFound
+		return 0, false, ErrAccountNotFound
 	} else if err != nil {
-		return 0, err
+		return 0, false, err
 	}
 	err = tx.QueryRow(ctx, "SELECT currency FROM accounts WHERE acc_no = $1", to).Scan(&toCur)
 	if errors.Is(err, pgx.ErrNoRows) {
-		return 0, ErrAccountNotFound
+		return 0, false, ErrAccountNotFound
 	} else if err != nil {
-		return 0, err
+		return 0, false, err
 	}
 	if fromCur != toCur {
-		return 0, ErrCurrencyMismatch
+		return 0, false, ErrCurrencyMismatch
 	}
 
-	var journalID int64
 	err = tx.QueryRow(ctx,
 		"INSERT INTO journal_entries (type_of_transaction) VALUES ($1) RETURNING j_id", entryType).Scan(&journalID)
 	if err != nil {
-		return 0, err
+		return 0, false, err
 	}
 
 	const insertPosting = "INSERT INTO postings (journal_id, acc_no, amount) VALUES ($1, $2, $3)"
 	if _, err = tx.Exec(ctx, insertPosting, journalID, from, -amount); err != nil {
-		return 0, err
+		return 0, false, err
 	}
 	if _, err = tx.Exec(ctx, insertPosting, journalID, to, amount); err != nil {
-		return 0, err
+		return 0, false, err
 	}
 
 	const updateBalance = "UPDATE accounts SET balance = balance + $1 WHERE acc_no = $2"
 	if _, err = tx.Exec(ctx, updateBalance, -amount, from); err != nil {
-		return 0, mapCheckViolation(err)
+		return 0, false, mapCheckViolation(err)
 	}
 	if _, err = tx.Exec(ctx, updateBalance, amount, to); err != nil {
-		return 0, mapCheckViolation(err)
+		return 0, false, mapCheckViolation(err)
 	}
 
-	if err = tx.Commit(ctx); err != nil {
-		return 0, err
+	if _, err = tx.Exec(ctx, "UPDATE idempotency_keys SET journal_id = $1 WHERE key = $2",
+		journalID, idemKey); err != nil {
+		return 0, false, err
 	}
-	return journalID, nil
+	if err = tx.Commit(ctx); err != nil {
+		return 0, false, err
+	}
+	return journalID, false, nil
 }
 
 func mapCheckViolation(err error) error {
@@ -123,4 +142,24 @@ func mapCheckViolation(err error) error {
 		return ErrInsufficientFunds
 	}
 	return err
+}
+
+func (s *Store) replay(ctx context.Context, idemKey, entryType string, from, to, amount int64) (int64, error) {
+	var savedType string
+	var savedFrom, savedTo, savedAmount, journalID int64
+	err := s.pool.QueryRow(ctx,
+		"SELECT entry_type, from_acc, to_acc, amount, journal_id FROM idempotency_keys WHERE key = $1", idemKey).
+		Scan(&savedType, &savedFrom, &savedTo, &savedAmount, &journalID)
+	if err != nil {
+		return 0, err
+	}
+	if savedType != entryType || savedFrom != from || savedTo != to || savedAmount != amount {
+		return 0, ErrKeyReused
+	}
+	return journalID, nil
+}
+
+func isUniqueViolation(err error) bool {
+	var pgErr *pgconn.PgError
+	return errors.As(err, &pgErr) && pgErr.Code == "23505"
 }
