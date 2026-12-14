@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="940" viewBox="0 0 1520 940">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#1f2a5a"/></marker></defs>
+<rect width="1520" height="940" fill="#fbfbf6"/>
+<line x1="0" y1="30" x2="1520" y2="30" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="60" x2="1520" y2="60" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="90" x2="1520" y2="90" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="120" x2="1520" y2="120" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="150" x2="1520" y2="150" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="180" x2="1520" y2="180" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="210" x2="1520" y2="210" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="240" x2="1520" y2="240" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="270" x2="1520" y2="270" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="300" x2="1520" y2="300" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="330" x2="1520" y2="330" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="360" x2="1520" y2="360" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="390" x2="1520" y2="390" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="420" x2="1520" y2="420" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="450" x2="1520" y2="450" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="480" x2="1520" y2="480" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="510" x2="1520" y2="510" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="540" x2="1520" y2="540" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="570" x2="1520" y2="570" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="600" x2="1520" y2="600" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="630" x2="1520" y2="630" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="660" x2="1520" y2="660" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="690" x2="1520" y2="690" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="720" x2="1520" y2="720" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="750" x2="1520" y2="750" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="780" x2="1520" y2="780" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="810" x2="1520" y2="810" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="840" x2="1520" y2="840" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="870" x2="1520" y2="870" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="900" x2="1520" y2="900" stroke="#d6e4f5" stroke-width="1"/><line x1="0" y1="930" x2="1520" y2="930" stroke="#d6e4f5" stroke-width="1"/>
+<line x1="22" y1="0" x2="22" y2="940" stroke="#f2b8b8" stroke-width="1.5"/>
+<text x="510" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="end">users</text>
+<rect x="40" y="120" width="120" height="80" fill="#f4d35e" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="48" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">user_id</text>
+<text x="48" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="48" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">PK · identity</text>
+<rect x="160" y="120" width="200" height="80" fill="#eef1fa" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="168" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">email</text>
+<text x="168" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">TEXT</text>
+<text x="168" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">UNIQUE NOT NULL</text>
+<text x="168" y="193" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">must be lowercase</text>
+<rect x="360" y="120" width="150" height="80" fill="#eef1fa" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="368" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">holder_name</text>
+<text x="368" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">TEXT</text>
+<text x="368" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<rect x="40" y="200" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="48" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">1</text>
+<rect x="160" y="200" width="200" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="168" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">alice@mail.com</text>
+<rect x="360" y="200" width="150" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="368" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">Alice</text>
+<rect x="40" y="230" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="48" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2</text>
+<rect x="160" y="230" width="200" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="168" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">bob@mail.com</text>
+<rect x="360" y="230" width="150" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="368" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">Bob</text>
+<rect x="40" y="120" width="470" height="140" fill="none" stroke="#1f2a5a" stroke-width="2.5"/>
+<text x="600" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">accounts</text>
+<rect x="600" y="120" width="110" height="80" fill="#f4d35e" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="608" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">acc_no</text>
+<text x="608" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="608" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">PK · identity</text>
+<rect x="710" y="120" width="120" height="80" fill="#bcd4f6" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="718" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">user_id</text>
+<text x="718" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="718" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">FK → users</text>
+<text x="718" y="193" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NULL for system</text>
+<rect x="830" y="120" width="120" height="80" fill="#eef1fa" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="838" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">acc_type</text>
+<text x="838" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">TEXT</text>
+<text x="838" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<text x="838" y="193" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">&#x27;user&#x27; | &#x27;system&#x27;</text>
+<rect x="950" y="120" width="130" height="80" fill="#bcd4f6" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="958" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">currency</text>
+<text x="958" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">TEXT</text>
+<text x="958" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">FK → currencies</text>
+<text x="958" y="193" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<rect x="1080" y="120" width="120" height="80" fill="#eef1fa" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="1088" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">balance</text>
+<text x="1088" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="1088" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<text x="1088" y="193" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">minor units</text>
+<rect x="600" y="200" width="110" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="608" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">1</text>
+<rect x="710" y="200" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="718" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">1</text>
+<rect x="830" y="200" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="838" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">user</text>
+<rect x="950" y="200" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="958" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">INR</text>
+<rect x="1080" y="200" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1088" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">40000</text>
+<rect x="600" y="230" width="110" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="608" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2</text>
+<rect x="710" y="230" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="718" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2</text>
+<rect x="830" y="230" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="838" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">user</text>
+<rect x="950" y="230" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="958" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">INR</text>
+<rect x="1080" y="230" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1088" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">30000</text>
+<rect x="600" y="260" width="110" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="608" y="280" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">3</text>
+<rect x="710" y="260" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="718" y="280" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#b91c1c" text-anchor="start">NULL</text>
+<rect x="830" y="260" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="838" y="280" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">system</text>
+<rect x="950" y="260" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="958" y="280" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">INR</text>
+<rect x="1080" y="260" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1088" y="280" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">-70000</text>
+<rect x="600" y="120" width="600" height="170" fill="none" stroke="#1f2a5a" stroke-width="2.5"/>
+<text x="720" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" font-style="italic" fill="#6b7280" text-anchor="start">CHECK: (acc_type=&#x27;user&#x27; AND user_id NOT NULL AND balance &gt;= 0)</text>
+<text x="720" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" font-style="italic" fill="#6b7280" text-anchor="start">    OR (acc_type=&#x27;system&#x27; AND user_id IS NULL)   ← system may go negative</text>
+<text x="1490" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="end">currencies</text>
+<rect x="1240" y="120" width="120" height="80" fill="#f4d35e" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="1248" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">currency</text>
+<text x="1248" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">TEXT</text>
+<text x="1248" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">PK</text>
+<rect x="1360" y="120" width="130" height="80" fill="#eef1fa" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="1368" y="142" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">minor_units</text>
+<text x="1368" y="162" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="1368" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<rect x="1240" y="200" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1248" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">INR</text>
+<rect x="1360" y="200" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1368" y="220" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">100</text>
+<rect x="1240" y="230" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1248" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">USD</text>
+<rect x="1360" y="230" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1368" y="250" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">100</text>
+<rect x="1240" y="120" width="250" height="140" fill="none" stroke="#1f2a5a" stroke-width="2.5"/>
+<text x="540" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="end">journal_entries</text>
+<rect x="40" y="580" width="100" height="80" fill="#f4d35e" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="48" y="602" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">j_id</text>
+<text x="48" y="622" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="48" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">PK · identity</text>
+<rect x="140" y="580" width="200" height="80" fill="#eef1fa" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="148" y="602" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">created_at</text>
+<text x="148" y="622" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">TIMESTAMPTZ</text>
+<text x="148" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<text x="148" y="653" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">DEFAULT now()</text>
+<rect x="340" y="580" width="200" height="80" fill="#eef1fa" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="348" y="602" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">type_of_transaction</text>
+<text x="348" y="622" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">TEXT</text>
+<text x="348" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<rect x="40" y="660" width="100" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="48" y="680" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">1</text>
+<rect x="140" y="660" width="200" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="148" y="680" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2026-12-14 10:00</text>
+<rect x="340" y="660" width="200" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="348" y="680" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">deposit</text>
+<rect x="40" y="690" width="100" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="48" y="710" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2</text>
+<rect x="140" y="690" width="200" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="148" y="710" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2026-12-14 10:05</text>
+<rect x="340" y="690" width="200" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="348" y="710" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">deposit</text>
+<rect x="40" y="720" width="100" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="48" y="740" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">3</text>
+<rect x="140" y="720" width="200" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="148" y="740" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2026-12-14 11:30</text>
+<rect x="340" y="720" width="200" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="348" y="740" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">transfer</text>
+<rect x="40" y="580" width="500" height="170" fill="none" stroke="#1f2a5a" stroke-width="2.5"/>
+<text x="40" y="772" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" font-style="italic" fill="#6b7280" text-anchor="start">type_of_transaction ∈ deposit | transfer | refund | withdraw | conversion</text>
+<text x="40" y="790" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" font-style="italic" fill="#6b7280" text-anchor="start">written j_ID in the migration → Postgres stores it as j_id</text>
+<text x="640" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">postings</text>
+<rect x="640" y="580" width="90" height="80" fill="#f4d35e" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="648" y="602" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">p_id</text>
+<text x="648" y="622" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="648" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">PK · identity</text>
+<rect x="730" y="580" width="160" height="80" fill="#bcd4f6" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="738" y="602" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">journal_id</text>
+<text x="738" y="622" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="738" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">FK → journal_entries</text>
+<text x="738" y="653" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<rect x="890" y="580" width="120" height="80" fill="#bcd4f6" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="898" y="602" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">acc_no</text>
+<text x="898" y="622" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="898" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">FK → accounts</text>
+<text x="898" y="653" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<rect x="1010" y="580" width="130" height="80" fill="#eef1fa" stroke="#1f2a5a" stroke-width="1.5"/>
+<text x="1018" y="602" font-family="Consolas, monospace" font-size="15" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">amount</text>
+<text x="1018" y="622" font-family="Consolas, monospace" font-size="12" font-weight="normal" font-style="normal" fill="#6b7280" text-anchor="start">BIGINT</text>
+<text x="1018" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">NOT NULL</text>
+<text x="1018" y="653" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">CHECK amount &lt;&gt; 0</text>
+<rect x="640" y="660" width="90" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="648" y="680" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">1</text>
+<rect x="730" y="660" width="160" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="738" y="680" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">1</text>
+<rect x="890" y="660" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="898" y="680" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">3</text>
+<rect x="1010" y="660" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1018" y="680" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">-50000</text>
+<rect x="640" y="690" width="90" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="648" y="710" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2</text>
+<rect x="730" y="690" width="160" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="738" y="710" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">1</text>
+<rect x="890" y="690" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="898" y="710" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">1</text>
+<rect x="1010" y="690" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1018" y="710" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">50000</text>
+<rect x="640" y="720" width="90" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="648" y="740" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">3</text>
+<rect x="730" y="720" width="160" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="738" y="740" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2</text>
+<rect x="890" y="720" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="898" y="740" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">3</text>
+<rect x="1010" y="720" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1018" y="740" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">-20000</text>
+<rect x="640" y="750" width="90" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="648" y="770" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">4</text>
+<rect x="730" y="750" width="160" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="738" y="770" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2</text>
+<rect x="890" y="750" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="898" y="770" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2</text>
+<rect x="1010" y="750" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1018" y="770" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">20000</text>
+<rect x="640" y="780" width="90" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="648" y="800" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">5</text>
+<rect x="730" y="780" width="160" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="738" y="800" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">3</text>
+<rect x="890" y="780" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="898" y="800" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">1</text>
+<rect x="1010" y="780" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1018" y="800" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">-10000</text>
+<rect x="640" y="810" width="90" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="648" y="830" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">6</text>
+<rect x="730" y="810" width="160" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="738" y="830" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">3</text>
+<rect x="890" y="810" width="120" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="898" y="830" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">2</text>
+<rect x="1010" y="810" width="130" height="30" fill="#ffffff" stroke="#1f2a5a" stroke-width="1"/>
+<text x="1018" y="830" font-family="Consolas, monospace" font-size="13" font-weight="normal" font-style="normal" fill="#374151" text-anchor="start">10000</text>
+<rect x="640" y="580" width="500" height="260" fill="none" stroke="#1f2a5a" stroke-width="2.5"/>
+<text x="640" y="862" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" font-style="italic" fill="#6b7280" text-anchor="start">one row per account line · signed: − money out, + money in</text>
+<path d="M770.0,120 C770.0,40 100.0,40 100.0,116" fill="none" stroke="#1f2a5a" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1015.0,120 C1015.0,50 1300.0,50 1300.0,116" fill="none" stroke="#1f2a5a" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M810.0,580 C810.0,500 90.0,500 90.0,576" fill="none" stroke="#1f2a5a" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M950.0,580 C950.0,440 655.0,470 655.0,294" fill="none" stroke="#1f2a5a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1200" y="560" width="290" height="330" rx="8" fill="#ffffff" stroke="#1f2a5a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1214" y="588" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">Key</text>
+<rect x="1214" y="600" width="18" height="14" fill="#f4d35e" stroke="#1f2a5a"/>
+<text x="1240" y="612" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">primary key</text>
+<rect x="1340" y="600" width="18" height="14" fill="#bcd4f6" stroke="#1f2a5a"/>
+<text x="1366" y="612" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">foreign key</text>
+<path d="M1214,634 L1250,634" stroke="#1f2a5a" stroke-width="2" marker-end="url(#arr)"/>
+<text x="1258" y="638" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">FK → the key it references</text>
+<text x="1214" y="668" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#1f2a5a" text-anchor="start">Rules to remember</text>
+<text x="1214" y="692" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">• amounts are minor units:</text>
+<text x="1214" y="709" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">   10000 = ₹100.00</text>
+<text x="1214" y="726" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">• per journal_id, SUM(amount) = 0</text>
+<text x="1214" y="743" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">   (your code must ensure this;</text>
+<text x="1214" y="760" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">    no DB constraint for it yet)</text>
+<text x="1214" y="777" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">• accounts.balance =</text>
+<text x="1214" y="794" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">   SUM(postings.amount) for acc_no</text>
+<text x="1214" y="811" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">• insert postings + update balances</text>
+<text x="1214" y="828" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">   in ONE transaction</text>
+<text x="1214" y="845" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">• sample rows: Alice deposits ₹500,</text>
+<text x="1214" y="862" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1f2a5a" text-anchor="start">   Bob ₹200, Alice sends Bob ₹100</text>
+</svg>
