@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"errors"
+	"fmt"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -14,10 +15,49 @@ var (
 	ErrAccountNotFound   = errors.New("account not found")
 	ErrCurrencyMismatch  = errors.New("accounts have different currencies")
 	ErrInsufficientFunds = errors.New("insufficient funds")
+	ErrSystemAccount     = errors.New("system accounts cannot be used here")
 )
 
 func (s *Store) Transfer(ctx context.Context, from, to, amount int64) (int64, error) {
 
+	var systemCount int
+	err := s.pool.QueryRow(ctx,
+		"SELECT count(*) FROM accounts WHERE acc_no IN ($1, $2) AND acc_type = 'system'",
+		from, to).Scan(&systemCount)
+	if err != nil {
+		return 0, err
+	}
+	if systemCount > 0 {
+		return 0, ErrSystemAccount
+	}
+	return s.postEntry(ctx, "transfer", from, to, amount)
+}
+
+func (s *Store) Deposit(ctx context.Context, accNo, amount int64) (int64, error) {
+	var accType, currency string
+	err := s.pool.QueryRow(ctx,
+		"SELECT acc_type, currency FROM accounts WHERE acc_no = $1", accNo).Scan(&accType, &currency)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return 0, ErrAccountNotFound
+	} else if err != nil {
+		return 0, err
+	}
+	if accType != "user" {
+		return 0, ErrSystemAccount
+	}
+
+	var systemAcc int64
+	err = s.pool.QueryRow(ctx,
+		"SELECT acc_no FROM accounts WHERE acc_type = 'system' AND currency = $1", currency).Scan(&systemAcc)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return 0, fmt.Errorf("no system account for currency %s", currency)
+	} else if err != nil {
+		return 0, err
+	}
+	return s.postEntry(ctx, "deposit", systemAcc, accNo, amount)
+}
+
+func (s *Store) postEntry(ctx context.Context, entryType string, from, to, amount int64) (int64, error) {
 	if amount <= 0 {
 		return 0, ErrInvalidAmount
 	}
@@ -50,7 +90,7 @@ func (s *Store) Transfer(ctx context.Context, from, to, amount int64) (int64, er
 
 	var journalID int64
 	err = tx.QueryRow(ctx,
-		"INSERT INTO journal_entries (type_of_transaction) VALUES ('transfer') RETURNING j_id").Scan(&journalID)
+		"INSERT INTO journal_entries (type_of_transaction) VALUES ($1) RETURNING j_id", entryType).Scan(&journalID)
 	if err != nil {
 		return 0, err
 	}

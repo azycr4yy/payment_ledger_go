@@ -30,5 +30,10 @@ func (s *Server) healthz(w http.ResponseWriter, r *http.Request) {
 func (s *Server) Routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", s.healthz)
+	mux.HandleFunc("POST /users", s.createUser)
+	mux.HandleFunc("POST /accounts", s.createAccount)
+	mux.HandleFunc("GET /accounts/{acc_no}", s.getAccount)
+	mux.HandleFunc("POST /deposits", s.deposit)
+	mux.HandleFunc("POST /transfers", s.transfer)
 	return mux
 }
