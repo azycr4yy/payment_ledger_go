@@ -1,4 +1,4 @@
-module ledger
+module github.com/azycr4yy/payment_ledger_go
 
 go 1.27.3
 

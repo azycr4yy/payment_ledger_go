@@ -17,14 +17,14 @@ var (
 )
 
 func (s *Store) Transfer(ctx context.Context, from, to, amount int64) (int64, error) {
-	
+
 	if amount <= 0 {
 		return 0, ErrInvalidAmount
 	}
 	if from == to {
 		return 0, ErrSameAccount
 	}
-	
+
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
 		return 0, err

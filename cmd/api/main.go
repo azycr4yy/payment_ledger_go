@@ -9,8 +9,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"ledger/internal/httpapi"
-	"ledger/internal/store"
+	"github.com/azycr4yy/payment_ledger_go/internal/httpapi"
+	"github.com/azycr4yy/payment_ledger_go/internal/store"
 )
 
 func main() {

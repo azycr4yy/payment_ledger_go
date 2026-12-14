@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"time"
 
-	"ledger/internal/store"
+	"github.com/azycr4yy/payment_ledger_go/internal/store"
 )
 
 type Server struct {
