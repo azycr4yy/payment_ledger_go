@@ -30,10 +30,12 @@ func (s *Server) healthz(w http.ResponseWriter, r *http.Request) {
 func (s *Server) Routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", s.healthz)
+	// public: you can't have a key before signing up
 	mux.HandleFunc("POST /users", s.createUser)
-	mux.HandleFunc("POST /accounts", s.createAccount)
-	mux.HandleFunc("GET /accounts/{acc_no}", s.getAccount)
-	mux.HandleFunc("POST /deposits", s.deposit)
-	mux.HandleFunc("POST /transfers", s.transfer)
+	// everything else needs "Authorization: Bearer <api key>"
+	mux.HandleFunc("POST /accounts", s.requireAuth(s.createAccount))
+	mux.HandleFunc("GET /accounts/{acc_no}", s.requireAuth(s.getAccount))
+	mux.HandleFunc("POST /deposits", s.requireAuth(s.deposit))
+	mux.HandleFunc("POST /transfers", s.requireAuth(s.transfer))
 	return mux
 }

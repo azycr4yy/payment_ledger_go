@@ -18,27 +18,46 @@ var (
 // Account is one row of the accounts table.
 type Account struct {
 	AccNo    int64  `json:"acc_no"`
-	UserID   *int64 `json:"user_id"` // nil for system accounts
+	UserID   *int64 `json:"user_id"`
 	Type     string `json:"acc_type"`
 	Currency string `json:"currency"`
-	Balance  int64  `json:"balance"` // minor units, e.g. paise
+	Balance  int64  `json:"balance"`
 }
 
-// CreateUser signs up a user. The email is lowercased first, matching the
-// users table's CHECK (email = lower(email)).
-func (s *Store) CreateUser(ctx context.Context, email, name string) (int64, error) {
+func (s *Store) CreateUser(ctx context.Context, email, name string) (int64, string, error) {
 	email = strings.ToLower(strings.TrimSpace(email))
 
+	apiKey, err := newAPIKey()
+	if err != nil {
+		return 0, "", err
+	}
+
+	tx, err := s.pool.Begin(ctx)
+	if err != nil {
+		return 0, "", err
+	}
+	defer tx.Rollback(ctx)
+
 	var userID int64
-	err := s.pool.QueryRow(ctx,
+	err = tx.QueryRow(ctx,
 		"INSERT INTO users (email, holder_name) VALUES ($1, $2) RETURNING user_id",
 		email, name).Scan(&userID)
-
-	var pgErr *pgconn.PgError
-	if errors.As(err, &pgErr) && pgErr.Code == "23505" { // unique_violation
-		return 0, ErrEmailTaken
+	if isUniqueViolation(err) {
+		return 0, "", ErrEmailTaken
+	} else if err != nil {
+		return 0, "", err
 	}
-	return userID, err
+
+	if _, err = tx.Exec(ctx,
+		"INSERT INTO api_keys (key_hash, user_id) VALUES ($1, $2)",
+		hashAPIKey(apiKey), userID); err != nil {
+		return 0, "", err
+	}
+
+	if err = tx.Commit(ctx); err != nil {
+		return 0, "", err
+	}
+	return userID, apiKey, nil
 }
 
 // CreateAccount opens a user account with a zero balance in one currency.
@@ -62,8 +81,11 @@ func (s *Store) CreateAccount(ctx context.Context, userID int64, currency string
 	return accNo, err
 }
 
-// GetAccount returns one account's details and current balance.
-func (s *Store) GetAccount(ctx context.Context, accNo int64) (Account, error) {
+// GetAccount returns one of the caller's accounts with its current balance.
+func (s *Store) GetAccount(ctx context.Context, callerID, accNo int64) (Account, error) {
+	if err := s.checkOwner(ctx, callerID, accNo); err != nil {
+		return Account{}, err
+	}
 	var a Account
 	err := s.pool.QueryRow(ctx,
 		"SELECT acc_no, user_id, acc_type, currency, balance FROM accounts WHERE acc_no = $1",

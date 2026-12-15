@@ -19,7 +19,11 @@ var (
 	ErrKeyReused         = errors.New("idempotency key was already used for a different request")
 )
 
-func (s *Store) Transfer(ctx context.Context, idemKey string, from, to, amount int64) (int64, bool, error) {
+// Transfer moves money from one of the caller's accounts to any user account.
+func (s *Store) Transfer(ctx context.Context, callerID int64, idemKey string, from, to, amount int64) (int64, bool, error) {
+	if err := s.checkOwner(ctx, callerID, from); err != nil {
+		return 0, false, err
+	}
 
 	var systemCount int
 	err := s.pool.QueryRow(ctx,
@@ -31,10 +35,14 @@ func (s *Store) Transfer(ctx context.Context, idemKey string, from, to, amount i
 	if systemCount > 0 {
 		return 0, false, ErrSystemAccount
 	}
-	return s.postEntry(ctx, idemKey, "transfer", from, to, amount)
+	return s.postEntry(ctx, callerID, idemKey, "transfer", from, to, amount)
 }
 
-func (s *Store) Deposit(ctx context.Context, idemKey string, accNo, amount int64) (int64, bool, error) {
+// Deposit brings money in from outside into one of the caller's accounts.
+func (s *Store) Deposit(ctx context.Context, callerID int64, idemKey string, accNo, amount int64) (int64, bool, error) {
+	if err := s.checkOwner(ctx, callerID, accNo); err != nil {
+		return 0, false, err
+	}
 	var accType, currency string
 	err := s.pool.QueryRow(ctx,
 		"SELECT acc_type, currency FROM accounts WHERE acc_no = $1", accNo).Scan(&accType, &currency)
@@ -55,13 +63,13 @@ func (s *Store) Deposit(ctx context.Context, idemKey string, accNo, amount int64
 	} else if err != nil {
 		return 0, false, err
 	}
-	return s.postEntry(ctx, idemKey, "deposit", systemAcc, accNo, amount)
+	return s.postEntry(ctx, callerID, idemKey, "deposit", systemAcc, accNo, amount)
 }
 
 // postEntry records one journal entry moving amount from one account to
 // another, in a single DB transaction. It returns the journal id and
 // whether this was a replay of an earlier request with the same key.
-func (s *Store) postEntry(ctx context.Context, idemKey, entryType string, from, to, amount int64) (int64, bool, error) {
+func (s *Store) postEntry(ctx context.Context, callerID int64, idemKey, entryType string, from, to, amount int64) (int64, bool, error) {
 	if amount <= 0 {
 		return 0, false, ErrInvalidAmount
 	}
@@ -78,10 +86,10 @@ func (s *Store) postEntry(ctx context.Context, idemKey, entryType string, from, 
 	var journalID int64
 
 	_, err = tx.Exec(ctx,
-		"INSERT INTO idempotency_keys(key,entry_type,from_acc,to_acc,amount) VALUES($1,$2,$3,$4,$5)",
-		idemKey, entryType, from, to, amount)
+		"INSERT INTO idempotency_keys(user_id,key,entry_type,from_acc,to_acc,amount) VALUES($1,$2,$3,$4,$5,$6)",
+		callerID, idemKey, entryType, from, to, amount)
 	if isUniqueViolation(err) {
-		journalID, err := s.replay(ctx, idemKey, entryType, from, to, amount)
+		journalID, err := s.replay(ctx, callerID, idemKey, entryType, from, to, amount)
 		return journalID, true, err
 	} else if err != nil {
 		return 0, false, err
@@ -126,8 +134,8 @@ func (s *Store) postEntry(ctx context.Context, idemKey, entryType string, from, 
 		return 0, false, mapCheckViolation(err)
 	}
 
-	if _, err = tx.Exec(ctx, "UPDATE idempotency_keys SET journal_id = $1 WHERE key = $2",
-		journalID, idemKey); err != nil {
+	if _, err = tx.Exec(ctx, "UPDATE idempotency_keys SET journal_id = $1 WHERE user_id = $2 AND key = $3",
+		journalID, callerID, idemKey); err != nil {
 		return 0, false, err
 	}
 	if err = tx.Commit(ctx); err != nil {
@@ -144,11 +152,12 @@ func mapCheckViolation(err error) error {
 	return err
 }
 
-func (s *Store) replay(ctx context.Context, idemKey, entryType string, from, to, amount int64) (int64, error) {
+func (s *Store) replay(ctx context.Context, callerID int64, idemKey, entryType string, from, to, amount int64) (int64, error) {
 	var savedType string
 	var savedFrom, savedTo, savedAmount, journalID int64
 	err := s.pool.QueryRow(ctx,
-		"SELECT entry_type, from_acc, to_acc, amount, journal_id FROM idempotency_keys WHERE key = $1", idemKey).
+		"SELECT entry_type, from_acc, to_acc, amount, journal_id FROM idempotency_keys WHERE user_id = $1 AND key = $2",
+		callerID, idemKey).
 		Scan(&savedType, &savedFrom, &savedTo, &savedAmount, &journalID)
 	if err != nil {
 		return 0, err

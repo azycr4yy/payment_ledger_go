@@ -19,8 +19,7 @@ type createUserRequest struct {
 }
 
 type createAccountRequest struct {
-	UserID   int64  `json:"user_id"`
-	Currency string `json:"currency"`
+	Currency string `json:"currency"` // the owner is the caller, from the API key
 }
 
 type depositRequest struct {
@@ -45,12 +44,13 @@ func (s *Server) createUser(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "a valid email and a name are required")
 		return
 	}
-	userID, err := s.store.CreateUser(r.Context(), req.Email, req.Name)
+	userID, apiKey, err := s.store.CreateUser(r.Context(), req.Email, req.Name)
 	if err != nil {
 		writeStoreError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusCreated, map[string]int64{"user_id": userID})
+	// The only time the key is ever shown: the server keeps just its hash.
+	writeJSON(w, http.StatusCreated, map[string]any{"user_id": userID, "api_key": apiKey})
 }
 
 func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) {
@@ -58,11 +58,11 @@ func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) {
 	if !decodeJSON(w, r, &req) {
 		return
 	}
-	if req.UserID <= 0 || strings.TrimSpace(req.Currency) == "" {
-		writeError(w, http.StatusBadRequest, "user_id and currency are required")
+	if strings.TrimSpace(req.Currency) == "" {
+		writeError(w, http.StatusBadRequest, "currency is required")
 		return
 	}
-	accNo, err := s.store.CreateAccount(r.Context(), req.UserID, req.Currency)
+	accNo, err := s.store.CreateAccount(r.Context(), callerID(r), req.Currency)
 	if err != nil {
 		writeStoreError(w, err)
 		return
@@ -76,7 +76,7 @@ func (s *Server) getAccount(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "acc_no must be a number")
 		return
 	}
-	acc, err := s.store.GetAccount(r.Context(), accNo)
+	acc, err := s.store.GetAccount(r.Context(), callerID(r), accNo)
 	if err != nil {
 		writeStoreError(w, err)
 		return
@@ -93,7 +93,7 @@ func (s *Server) deposit(w http.ResponseWriter, r *http.Request) {
 	if !decodeJSON(w, r, &req) {
 		return
 	}
-	journalID, replayed, err := s.store.Deposit(r.Context(), key, req.AccNo, req.Amount)
+	journalID, replayed, err := s.store.Deposit(r.Context(), callerID(r), key, req.AccNo, req.Amount)
 	if err != nil {
 		writeStoreError(w, err)
 		return
@@ -110,7 +110,7 @@ func (s *Server) transfer(w http.ResponseWriter, r *http.Request) {
 	if !decodeJSON(w, r, &req) {
 		return
 	}
-	journalID, replayed, err := s.store.Transfer(r.Context(), key, req.From, req.To, req.Amount)
+	journalID, replayed, err := s.store.Transfer(r.Context(), callerID(r), key, req.From, req.To, req.Amount)
 	if err != nil {
 		writeStoreError(w, err)
 		return
