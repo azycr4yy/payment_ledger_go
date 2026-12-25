@@ -126,11 +126,16 @@ func (s *Store) postEntry(ctx context.Context, callerID int64, idemKey, entryTyp
 		return 0, false, err
 	}
 
+	firstAcc, firstDelta := from, -amount
+	secondAcc, secondDelta := to, amount
+	if secondAcc < firstAcc {
+		firstAcc, firstDelta, secondAcc, secondDelta = to, amount, from, -amount
+	}
 	const updateBalance = "UPDATE accounts SET balance = balance + $1 WHERE acc_no = $2"
-	if _, err = tx.Exec(ctx, updateBalance, -amount, from); err != nil {
+	if _, err = tx.Exec(ctx, updateBalance, firstDelta, firstAcc); err != nil {
 		return 0, false, mapCheckViolation(err)
 	}
-	if _, err = tx.Exec(ctx, updateBalance, amount, to); err != nil {
+	if _, err = tx.Exec(ctx, updateBalance, secondDelta, secondAcc); err != nil {
 		return 0, false, mapCheckViolation(err)
 	}
 
