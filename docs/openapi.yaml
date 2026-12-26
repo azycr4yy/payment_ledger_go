@@ -1,0 +1,393 @@
+openapi: 3.0.3
+info:
+  title: Payments Ledger
+  version: 0.3.0
+  description: Amounts and balances use integer minor units. Use a new idempotency key for each payment.
+servers:
+- url: http://localhost:8081
+security:
+- bearer: []
+paths:
+  /healthz:
+    get:
+      operationId: health
+      summary: Check PostgreSQL availability
+      security: []
+      responses:
+        '200':
+          description: Healthy
+        '503':
+          description: Database unavailable
+  /users:
+    post:
+      operationId: createUser
+      summary: Register and receive a one-time API key
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Credentials'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Email taken
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /accounts:
+    post:
+      operationId: createAccount
+      summary: Open an account for the caller
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewAccount'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountNumber'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Resource missing or inaccessible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /accounts/{acc_no}:
+    get:
+      operationId: getAccount
+      summary: Read an account owned by the caller
+      parameters:
+      - name: acc_no
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Resource missing or inaccessible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /deposits:
+    post:
+      operationId: deposit
+      summary: Simulate funding an owned account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Deposit'
+      parameters:
+      - $ref: '#/components/parameters/PaymentKey'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Journal'
+          headers:
+            Idempotent-Replayed:
+              description: Present and true for an exact replay.
+              schema:
+                type: boolean
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Resource missing or inaccessible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Payment rejected or key reused
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /transfers:
+    post:
+      operationId: transfer
+      summary: Transfer between distinct accounts of the same currency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Transfer'
+      parameters:
+      - $ref: '#/components/parameters/PaymentKey'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Journal'
+          headers:
+            Idempotent-Replayed:
+              description: Present and true for an exact replay.
+              schema:
+                type: boolean
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Resource missing or inaccessible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Payment rejected or key reused
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: API key
+  parameters:
+    PaymentKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Per-user payment key, up to 255 bytes after trimming. Repeat the same key and payment
+        to replay.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 255
+  schemas:
+    User:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - name
+      properties:
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+    Credentials:
+      type: object
+      additionalProperties: false
+      required:
+      - user_id
+      - api_key
+      properties:
+        user_id:
+          type: integer
+          format: int64
+          minimum: 1
+        api_key:
+          type: string
+    NewAccount:
+      type: object
+      additionalProperties: false
+      required:
+      - currency
+      properties:
+        currency:
+          type: string
+          enum:
+          - INR
+          - USD
+    AccountNumber:
+      type: object
+      additionalProperties: false
+      required:
+      - acc_no
+      properties:
+        acc_no:
+          type: integer
+          format: int64
+          minimum: 1
+    Account:
+      type: object
+      additionalProperties: false
+      required:
+      - acc_no
+      - user_id
+      - acc_type
+      - currency
+      - balance
+      properties:
+        acc_no:
+          type: integer
+          format: int64
+          minimum: 1
+        user_id:
+          type: integer
+          format: int64
+          minimum: 1
+        acc_type:
+          type: string
+          enum:
+          - user
+        currency:
+          type: string
+        balance:
+          type: integer
+          format: int64
+          minimum: 0
+    Deposit:
+      type: object
+      additionalProperties: false
+      required:
+      - acc_no
+      - amount
+      properties:
+        acc_no:
+          type: integer
+          format: int64
+          minimum: 1
+        amount:
+          type: integer
+          format: int64
+          minimum: 1
+    Transfer:
+      type: object
+      additionalProperties: false
+      required:
+      - from
+      - to
+      - amount
+      properties:
+        from:
+          type: integer
+          format: int64
+          minimum: 1
+        to:
+          type: integer
+          format: int64
+          minimum: 1
+        amount:
+          type: integer
+          format: int64
+          minimum: 1
+    Journal:
+      type: object
+      additionalProperties: false
+      required:
+      - journal_id
+      properties:
+        journal_id:
+          type: integer
+          format: int64
+          minimum: 1
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - error
+      properties:
+        error:
+          type: string

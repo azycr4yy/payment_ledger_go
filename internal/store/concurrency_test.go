@@ -21,11 +21,9 @@ func TestConcurrentTransfers(t *testing.T) {
 		t.Skip("DATABASE_URL EMPTY")
 	}
 
-	// 2. pgxpool.New(ctx, url), t.Fatalf on error, defer pool.Close().
-	//    Then st := New(pool).
 	pool, err := pgxpool.New(ctx, dbURL)
 	if err != nil {
-		t.Fatal("create pool failed")
+		t.Fatalf("create pool: %v", err)
 	}
 	defer pool.Close()
 
@@ -64,7 +62,12 @@ func TestConcurrentTransfers(t *testing.T) {
 			}
 			t.Logf("set up accounts %v owned by users %v", accounts, owners)
 
-			const n = 1000
+			n := 1000
+			// CI checks opposite directions on one pair without depending on
+			// how many retries a saturated database can complete.
+			if testing.Short() && (strategy == StrategyOptimistic || strategy == StrategySerializable) {
+				n = 2
+			}
 			var wg sync.WaitGroup
 			var mu sync.Mutex
 			var succeeded, insufficient int
@@ -80,6 +83,9 @@ func TestConcurrentTransfers(t *testing.T) {
 						to = rand.Intn(5)
 					}
 					amount := int64(rand.Intn(50000) + 1)
+					if n == 2 {
+						f, to, amount = i, 1-i, 100
+					}
 					_, _, err := st.Transfer(ctx, owners[f], fmt.Sprintf("conc-%d", i), accounts[f], accounts[to], amount)
 					mu.Lock()
 					defer mu.Unlock()
@@ -94,6 +100,21 @@ func TestConcurrentTransfers(t *testing.T) {
 				}(i)
 			}
 			wg.Wait()
+			if succeeded+insufficient != n || succeeded == 0 || (n == 2 && succeeded != n) {
+				t.Errorf("outcomes for %d transfers: %d succeeded, %d rejected", n, succeeded, insufficient)
+			}
+			var userTotal, journals int64
+			err := pool.QueryRow(ctx, `
+				SELECT (SELECT sum(balance) FROM accounts WHERE acc_no = ANY($1)),
+				       (SELECT count(*) FROM idempotency_keys
+				        WHERE user_id = ANY($2) AND entry_type = 'transfer' AND journal_id IS NOT NULL)`,
+				accounts, owners).Scan(&userTotal, &journals)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if userTotal != 500000 || journals != int64(succeeded) {
+				t.Errorf("user funds=%d, recorded transfers=%d, want 500000 and %d", userTotal, journals, succeeded)
+			}
 			if len(unexpected) > 0 {
 				conflicts, serializationFailures := 0, 0
 				for _, err := range unexpected {
