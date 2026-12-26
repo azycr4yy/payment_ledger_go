@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="672" viewBox="0 0 1100 672" role="img" aria-labelledby="title desc">
+<title id="title">Median committed transfers per second</title>
+<desc id="desc">Longer bars indicate more successful transfers per second. Both panels use the same scale. See the accompanying tables for latency, retries and failures.</desc>
+<rect width="1100" height="672" fill="#fafbf9" rx="12"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#152d34">
+<text x="32" y="43" font-size="28" font-weight="700" fill="#152d34" text-anchor="start">Committed transfers per second</text>
+<text x="32" y="73" font-size="16" font-weight="400" fill="#485e63" text-anchor="start">Median of three runs   /   1,000 requests per run   /   50 workers   /   16 connections</text>
+<text x="221" y="121" font-size="19" font-weight="650" fill="#152d34" text-anchor="start">Controlled amounts</text>
+<path d="M221 157V633" stroke="#d5dfde"/>
+<text x="221" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">0</text>
+<path d="M307 157V633" stroke="#d5dfde"/>
+<text x="307" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">225</text>
+<path d="M393 157V633" stroke="#d5dfde"/>
+<text x="393" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">450</text>
+<path d="M479 157V633" stroke="#d5dfde"/>
+<text x="479" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">675</text>
+<path d="M565 157V633" stroke="#d5dfde"/>
+<text x="565" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">900</text>
+<text x="660" y="121" font-size="19" font-weight="650" fill="#152d34" text-anchor="start">Variable amounts</text>
+<path d="M660 157V633" stroke="#d5dfde"/>
+<text x="660" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">0</text>
+<path d="M746 157V633" stroke="#d5dfde"/>
+<text x="746" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">225</text>
+<path d="M832 157V633" stroke="#d5dfde"/>
+<text x="832" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">450</text>
+<path d="M918 157V633" stroke="#d5dfde"/>
+<text x="918" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">675</text>
+<path d="M1004 157V633" stroke="#d5dfde"/>
+<text x="1004" y="148" font-size="13" font-weight="400" fill="#53696c" text-anchor="middle">900</text>
+<text x="32" y="180" font-size="16" font-weight="700" fill="#152d34" text-anchor="start">5 accounts</text>
+<text x="32" y="208" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Atomic</text>
+<rect x="221" y="194" width="68.5" height="17" rx="2" fill="#096e69"/>
+<text x="297.4942222222222" y="208" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">179.2</text>
+<rect x="660" y="194" width="65.6" height="17" rx="2" fill="#096e69"/>
+<text x="733.5893333333333" y="208" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">171.6</text>
+<text x="32" y="237" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Pessimistic</text>
+<rect x="221" y="223" width="56.6" height="17" rx="2" fill="#3b62a0"/>
+<text x="285.6453333333333" y="237" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">148.2</text>
+<rect x="660" y="223" width="49.9" height="17" rx="2" fill="#3b62a0"/>
+<text x="717.9182222222222" y="237" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">130.6</text>
+<text x="32" y="266" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Optimistic</text>
+<rect x="221" y="252" width="41.3" height="17" rx="2" fill="#a95517"/>
+<text x="270.28" y="266" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">108.0</text>
+<rect x="660" y="252" width="40.6" height="17" rx="2" fill="#a95517"/>
+<text x="708.5537777777778" y="266" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">106.1</text>
+<text x="32" y="295" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Serializable</text>
+<rect x="221" y="281" width="26.9" height="17" rx="2" fill="#79448a"/>
+<text x="255.88933333333333" y="295" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">70.3</text>
+<rect x="660" y="281" width="26.9" height="17" rx="2" fill="#79448a"/>
+<text x="694.9275555555555" y="295" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">70.5</text>
+<path d="M32 317H1060" stroke="#cfdada"/>
+<text x="32" y="341" font-size="16" font-weight="700" fill="#152d34" text-anchor="start">100 accounts</text>
+<text x="32" y="369" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Atomic</text>
+<rect x="221" y="355" width="306.7" height="17" rx="2" fill="#096e69"/>
+<text x="535.7333333333333" y="369" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">802.5</text>
+<rect x="660" y="355" width="273.1" height="17" rx="2" fill="#096e69"/>
+<text x="941.136" y="369" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">714.6</text>
+<text x="32" y="398" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Pessimistic</text>
+<rect x="221" y="384" width="273.9" height="17" rx="2" fill="#3b62a0"/>
+<text x="502.9386666666667" y="398" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">716.7</text>
+<rect x="660" y="384" width="266.8" height="17" rx="2" fill="#3b62a0"/>
+<text x="934.7911111111111" y="398" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">698.0</text>
+<text x="32" y="427" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Optimistic</text>
+<rect x="221" y="413" width="224.7" height="17" rx="2" fill="#a95517"/>
+<text x="453.6702222222222" y="427" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">587.8</text>
+<rect x="660" y="413" width="241.0" height="17" rx="2" fill="#a95517"/>
+<text x="909.0293333333334" y="427" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">630.6</text>
+<text x="32" y="456" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Serializable</text>
+<rect x="221" y="442" width="122.2" height="17" rx="2" fill="#79448a"/>
+<text x="351.1582222222222" y="456" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">319.6</text>
+<rect x="660" y="442" width="141.1" height="17" rx="2" fill="#79448a"/>
+<text x="809.1164444444445" y="456" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">369.2</text>
+<path d="M32 478H1060" stroke="#cfdada"/>
+<text x="32" y="502" font-size="16" font-weight="700" fill="#152d34" text-anchor="start">1,000 accounts</text>
+<text x="32" y="530" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Atomic</text>
+<rect x="221" y="516" width="333.9" height="17" rx="2" fill="#096e69"/>
+<text x="562.9093333333333" y="530" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">873.6</text>
+<rect x="660" y="516" width="325.8" height="17" rx="2" fill="#096e69"/>
+<text x="993.8062222222222" y="530" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">852.4</text>
+<text x="32" y="559" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Pessimistic</text>
+<rect x="221" y="545" width="307.4" height="17" rx="2" fill="#3b62a0"/>
+<text x="536.4213333333333" y="559" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">804.3</text>
+<rect x="660" y="545" width="251.9" height="17" rx="2" fill="#3b62a0"/>
+<text x="919.9226666666666" y="559" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">659.1</text>
+<text x="32" y="588" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Optimistic</text>
+<rect x="221" y="574" width="302.7" height="17" rx="2" fill="#a95517"/>
+<text x="531.72" y="588" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">792.0</text>
+<rect x="660" y="574" width="241.6" height="17" rx="2" fill="#a95517"/>
+<text x="909.5644444444445" y="588" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">632.0</text>
+<text x="32" y="617" font-size="16" font-weight="500" fill="#152d34" text-anchor="start">Serializable</text>
+<rect x="221" y="603" width="204.9" height="17" rx="2" fill="#79448a"/>
+<text x="433.8711111111111" y="617" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">536.0</text>
+<rect x="660" y="603" width="171.9" height="17" rx="2" fill="#79448a"/>
+<text x="839.9235555555556" y="617" font-size="15" font-weight="600" fill="#152d34" text-anchor="start">449.8</text>
+</g></svg>

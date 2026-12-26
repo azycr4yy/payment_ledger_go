@@ -2,6 +2,8 @@ package store
 
 import (
 	"context"
+	"math/rand"
+	"time"
 	"errors"
 	"fmt"
 
@@ -17,6 +19,7 @@ var (
 	ErrInsufficientFunds = errors.New("insufficient funds")
 	ErrSystemAccount     = errors.New("system accounts cannot be used here")
 	ErrKeyReused         = errors.New("idempotency key was already used for a different request")
+	ErrVersionConflict   = errors.New("version conflict")
 )
 
 // Transfer moves money from one of the caller's accounts to any user account.
@@ -70,6 +73,27 @@ func (s *Store) Deposit(ctx context.Context, callerID int64, idemKey string, acc
 // another, in a single DB transaction. It returns the journal id and
 // whether this was a replay of an earlier request with the same key.
 func (s *Store) postEntry(ctx context.Context, callerID int64, idemKey, entryType string, from, to, amount int64) (int64, bool, error) {
+	const maxAttempts = 10
+	for attempt := 1; ; attempt++ {
+		jid, replay, err := s.postEntryOnce(ctx, callerID, idemKey, entryType, from, to, amount)
+		retry := errors.Is(err, ErrVersionConflict) ||
+			(s.strategy == StrategySerializable && isSerializationFailure(err))
+		if !retry || attempt == maxAttempts {
+			return jid, replay, err
+		}
+		delay := min(10*(1<<(attempt-1)), 500)
+		wait := rand.Intn(delay)
+		time.Sleep(time.Duration(wait) * time.Millisecond)
+	}
+}
+
+// PostgreSQL can report a serialization failure during a statement or at commit.
+func isSerializationFailure(err error) bool {
+	var pgErr *pgconn.PgError
+	return errors.As(err, &pgErr) && pgErr.Code == "40001"
+}
+
+func (s *Store) postEntryOnce(ctx context.Context, callerID int64, idemKey, entryType string, from, to, amount int64) (int64, bool, error) {
 	if amount <= 0 {
 		return 0, false, ErrInvalidAmount
 	}
@@ -77,7 +101,11 @@ func (s *Store) postEntry(ctx context.Context, callerID int64, idemKey, entryTyp
 		return 0, false, ErrSameAccount
 	}
 
-	tx, err := s.pool.Begin(ctx)
+	var opts pgx.TxOptions
+	if s.strategy == StrategySerializable {
+		opts.IsoLevel = pgx.Serializable
+	}
+	tx, err := s.pool.BeginTx(ctx, opts)
 	if err != nil {
 		return 0, false, err
 	}
@@ -112,6 +140,10 @@ func (s *Store) postEntry(ctx context.Context, callerID int64, idemKey, entryTyp
 		return 0, false, ErrCurrencyMismatch
 	}
 
+	if err = s.applyBalances(ctx, tx, from, to, amount); err != nil {
+		return 0, false, err
+	}
+
 	err = tx.QueryRow(ctx,
 		"INSERT INTO journal_entries (type_of_transaction) VALUES ($1) RETURNING j_id", entryType).Scan(&journalID)
 	if err != nil {
@@ -124,19 +156,6 @@ func (s *Store) postEntry(ctx context.Context, callerID int64, idemKey, entryTyp
 	}
 	if _, err = tx.Exec(ctx, insertPosting, journalID, to, amount); err != nil {
 		return 0, false, err
-	}
-
-	firstAcc, firstDelta := from, -amount
-	secondAcc, secondDelta := to, amount
-	if secondAcc < firstAcc {
-		firstAcc, firstDelta, secondAcc, secondDelta = to, amount, from, -amount
-	}
-	const updateBalance = "UPDATE accounts SET balance = balance + $1 WHERE acc_no = $2"
-	if _, err = tx.Exec(ctx, updateBalance, firstDelta, firstAcc); err != nil {
-		return 0, false, mapCheckViolation(err)
-	}
-	if _, err = tx.Exec(ctx, updateBalance, secondDelta, secondAcc); err != nil {
-		return 0, false, mapCheckViolation(err)
 	}
 
 	if _, err = tx.Exec(ctx, "UPDATE idempotency_keys SET journal_id = $1 WHERE user_id = $2 AND key = $3",
